@@ -1,0 +1,136 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Standout Scholars — design tokens
+   UI-2 (surfaces & accents) + UI-11 (ink layer) + the logo's brand teal.
+   See PLAN.md section 2.
+--------------------------------------------------------------------------- */
+@theme {
+  /* UI-2 — surfaces & accents */
+  --color-surface: #f7f9f9;
+  --color-surface-muted: #bed8d4;
+  --color-teal: #78d5d7;
+  --color-sky: #63d2ff;
+  /*
+   * The action blue. UI-2's #2081C3 is 3.98:1 on the page surface — below
+   * the WCAG AA 4.5:1 threshold — so the interactive/text shade is darkened
+   * to #1A6BA6 (5.37:1 on surface, 5.68:1 on white). The original UI-2 value
+   * is kept below as `blue-bright` for decoration only, never for text.
+   */
+  --color-blue: #1a6ba6;
+  --color-blue-bright: #2081c3;
+
+  /* UI-11 — the ink layer */
+  --color-ink: #0b2545;
+  --color-ink-soft: #13315c;
+  --color-ink-accent: #134074;
+  /* Darkened from UI-11's #8DA9C4 (2.44:1 on white) to clear AA. */
+  --color-ink-muted: #536d8b;
+
+  /* Brand anchor — lifted from the logo */
+  --color-brand-deep: #03414d;
+  --color-brand-deep-2: #0b2545;
+
+  /* Status */
+  --color-success: #15803d;
+  --color-danger: #b91c1c;
+
+  /* Type */
+  --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Shape */
+  --radius-card: 1.25rem;
+
+  /* Elevation */
+  --shadow-soft: 0 1px 2px rgb(11 37 69 / 0.04), 0 8px 24px -12px rgb(11 37 69 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(11 37 69 / 0.05), 0 18px 40px -18px rgb(11 37 69 / 0.28);
+  --shadow-hero: 0 24px 60px -20px rgb(3 65 77 / 0.55);
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-teal);
+    color: var(--color-ink);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Components
+--------------------------------------------------------------------------- */
+@layer components {
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 2px;
+    transition: background-size 0.25s ease;
+  }
+
+  .link-underline:hover {
+    background-size: 100% 2px;
+  }
+}
