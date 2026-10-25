@@ -2,7 +2,6 @@
 import { Mail, MessageCircle } from 'lucide-react';
 
 import { mailtoLink, site, whatsappLink } from '../../data/site';
-import { schedule } from '../../data/schedule';
 import { Container } from './Container';
 
 export function Footer() {
@@ -94,25 +93,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 rounded-2xl border border-white/10 bg-white/5 p-6">
-          <h3 className="font-display text-teal text-sm font-semibold tracking-[0.16em] uppercase">
-            Weekly availability
-          </h3>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {schedule.map((day) => (
-              <div key={day.day}>
-                <p className="font-display text-sm font-semibold text-white">{day.label}</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-white/65">
-                  {day.slots.map((slot) => slot.label).join(' Â· ')}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-8 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            Â© {new Date().getFullYear()} {site.brand}. All rights reserved.
+            © {new Date().getFullYear()} {site.brand}. All rights reserved.
           </p>
           <p>Lessons are one-to-one, 60 minutes, {site.timezoneLabel}.</p>
         </div>
