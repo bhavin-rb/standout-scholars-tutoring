@@ -254,7 +254,7 @@ B's fetch layer can be written so that swapping its data source to C's
 
 ## 9. Related
 
-- `PLAN.md` §7 (Availability Model) and §15 (Risks — "Slot double-booking (no DB)")
+- `PLAN.md` §7 (Availability Model) and §15 (Risks — "Slot double-booking (no DB)") and §16 (Next Stage — Notifications & Whiteboard)
   should be updated once a decision is made.
 - `HANDOVER.md` §3 (Managing the schedule) and §2 (day-to-day booking routine).
 - `src/data/schedule.ts` — the static weekly availability.

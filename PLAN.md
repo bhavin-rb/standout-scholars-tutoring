@@ -637,7 +637,7 @@ export const site = {
   testClassMinutes: 60,
   freeTestClass: true,
   bookingHorizonDays: 30,
-  minLeadHours: 24,
+  minLeadHours: 0,
   trialSubject: 'Free Test Class',
   regularSubject: 'Regular Lesson',
   formUrl: 'https://forms.google.com/forms/d/e/.../viewform', // §6.3
@@ -711,19 +711,32 @@ Derived from `Agents.md` → *MVP Success Criteria*, made testable:
 
 ---
 
-## 15. Risks & Mitigations
+## 16. Next Stage — Notifications & Whiteboard (Phase 2 Ideas)
 
-| Risk | Impact | Mitigation |
+### 16.1 Automatic booking notifications
+Goal: Know instantly when a student books (no need to check Google Sheet hourly).
+
+Options (free):
+| Option | Effort | Reliability | Notes |
+|---|---|---|---|
+| **Google Forms email notifications** | Very low | Good | Form Responses → enable "Get email notifications for new responses". Simplest, works immediately. |
+| **Google Apps Script `onFormSubmit`** | Low-Mid | Great | Attach to linked Sheet; email/Telegram/Discord on new row. Stays inside Google, no DB on site. |
+| **Make.com / Zapier** | Low | Great | Watch Sheet/new row → notify by email/push/WhatsApp. Free tiers exist; third-party dependency. |
+
+**Recommendation:** Start with built-in email notifications. If need on-phone (WhatsApp/push), use Apps Script or Make.com. All leverage existing Sheet/form (no backend/DB needed).
+
+### 16.2 Sharing whiteboard directly via website
+Current flow: Confirm on WhatsApp → send Google Meet link + Excalidraw link (tutor shares/opens). Correct as-is.
+
+| Approach | Feasibility | Tradeoffs |
 |---|---|---|
-| The logo PNG is white-on-opaque-teal | Invisible on a white hero | Derive transparent assets in task 2; never drop the raw PNG on a light surface |
-| Google Form `entry.<id>` values change | Silent data loss | Keep the field map in one config file; verify a test submission end-to-end before launch; Mode A iframe as a fallback |
-| Slot double-booking (no DB) | Two students, one slot | Tutor marks rows in the Sheet; the form only "requests" a slot, never confirms it; the Sheet is the single source of truth |
-| no-cors POST blocked by the browser | Failed submission | Graceful error + direct-form fallback link |
-| Bright accents reduce text contrast | Accessibility failure | Strict token roles (§2.3); `ink` on light, white on dark; automated contrast check in the a11y pass |
-| Mobile form feels long | Drop-off | Two-step layout, inline validation, `.ics` shortcut, no account creation |
-| Scope creep towards Phase 2 features | Delayed launch | §14 is the boundary; anything new goes to a Phase 2 backlog |
+| **Keep current (Google Meet + Excalidraw link)** | Best for MVP | Simple, no auth/DB, works everywhere. Tutor creates/shares fresh Excalidraw room per lesson. |
+| **Embed Excalidraw/tldraw on `/session/[id]`** | Possible (Phase 2) | Avoids tab switching; needs unique room per booking, access control tied to confirmed booking, room generation. Adds complexity. |
+| **Send Excalidraw room URL in WhatsApp confirmation** | Possible now | Same UX, zero website changes. Cleanest incremental step. |
 
----
+**Recommendation:** Don't embed yet. Send Excalidraw link via WhatsApp alongside Google Meet when confirming. Consider embedding only if it becomes necessary in Phase 2.
+
+**Workflow confirmation:** Yes — after subject/day/time selected and form submitted, tutor sends WhatsApp with Google Meet link (and Excalidraw link); on Meet tutor shares screen/uses Excalidraw whiteboard. Site's job is collection; confirmation/sharing is manual by tutor.
 
 ## 16. Decisions Log
 
