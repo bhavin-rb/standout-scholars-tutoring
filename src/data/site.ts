@@ -23,7 +23,7 @@ export const site = {
   testClassMinutes: 60,
 
   bookingHorizonDays: 30,
-  minLeadHours: 24,
+  minLeadHours: 0,
 
   lessonTypeFree: 'Free Test Class',
   lessonTypeRegular: 'Regular Lesson',
@@ -39,7 +39,24 @@ export const site = {
   levels: ['Primary School', 'Secondary School', 'A-Level', 'Other'],
 
   /** The published Google Form — the Sheet behind it is the booking record. */
-  formUrl: 'https://docs.google.com/forms/d/e/1FAIpQLScmWbspvyvJIgm0IxKiRZQhtnGNfAeUNodqV0WzTqrhS-016Q/viewform',
+  formUrl:
+    'https://docs.google.com/forms/d/e/1FAIpQLScmWbspvyvJIgm0IxKiRZQhtnGNfAeUNodqV0WzTqrhS-016Q/viewform',
+
+  /**
+   * Where the "already requested" slots come from: a CSV with two columns,
+   * Date and Time, and **nothing else** — no names, emails or numbers.
+   * See BOOKING.md for how to publish it from the Sheet.
+   *
+   * Defaults to a bundled, empty CSV so the site works with no setup at all.
+   * Once the "Booked Slots" tab is published, replace this with its CSV URL
+   * (File → Share → Publish to web → Comma-separated values).
+   */
+  bookedSlotsCsvUrl:
+    'https://docs.google.com/spreadsheets/d/e/2PACX-1vQzpJIXaDlPhvUj18Fw_NG-ZKJeUSlDESTciI5yNBmNZ38iLozOM7VZVuPiHvthE3z1-FkGDuhMAswH/pub?gid=1727115721&single=true&output=csv',
+
+  /** Shown with the slot picker, so the "request" model is never a surprise. */
+  slotPolicyNote:
+    'Slots are first-request-wins. I confirm every request within a few hours and send your Google Meet link — if your time was just taken, I will come back with the nearest alternative.',
 } as const;
 
 /**

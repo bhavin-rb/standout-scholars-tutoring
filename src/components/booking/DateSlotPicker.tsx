@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 
+import { site } from '../../data/site';
 import { formatSlotRange, scheduleForDay, slotsByPeriod, type Slot } from '../../data/schedule';
 import {
   formatDateCompact,
@@ -29,6 +30,7 @@ export function DateSlotPicker({
   onSlot,
   dateError,
   slotError,
+  isBooked,
 }: {
   date: string;
   slot: string;
@@ -36,14 +38,19 @@ export function DateSlotPicker({
   onSlot: (value: string) => void;
   dateError?: string | undefined;
   slotError?: string | undefined;
+  /** True when that date + hour has already been requested by someone else. */
+  isBooked: (date: string, hour: number) => boolean;
 }) {
   const days = useMemo(() => nextBookableDays(14), []);
   const selected = date ? fromISODate(date) : null;
   const daySchedule = selected ? scheduleForDay(selected.getDay()) : undefined;
-  const openSlots: Slot[] = (daySchedule?.slots ?? []).filter((slot) =>
-    selected ? isSlotAvailable(selected, slot.hour) : false,
+  const daySlots: Slot[] = (daySchedule?.slots ?? []).filter((option) =>
+    selected ? isSlotAvailable(selected, option.hour) : false,
   );
-  const groups = slotsByPeriod(openSlots);
+  const isTaken = (option: Slot) => Boolean(selected) && isBooked(date, option.hour);
+  const openCount = daySlots.filter((option) => !isTaken(option)).length;
+  const takenCount = daySlots.length - openCount;
+  const groups = slotsByPeriod(daySlots);
 
   return (
     <div className="flex flex-col gap-5">
@@ -114,11 +121,11 @@ export function DateSlotPicker({
           </span>
         </span>
 
-        {selected && openSlots.length > 0 ? (
+        {selected && daySlots.length > 0 ? (
           <>
             <p className="text-ink-soft/85 text-sm">
-              {formatDateLong(selected)} · {openSlots.length} slot
-              {openSlots.length === 1 ? '' : 's'} open
+              {formatDateLong(selected)} · {openCount} slot{openCount === 1 ? '' : 's'} open
+              {takenCount > 0 ? ` · ${takenCount} already requested` : ''}
             </p>
             <div role="radiogroup" className="flex flex-col gap-4">
               {groups.map((group) => (
@@ -129,6 +136,26 @@ export function DateSlotPicker({
                   <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                     {group.slots.map((option) => {
                       const active = slot === option.label;
+                      const taken = isTaken(option);
+
+                      if (taken) {
+                        return (
+                          <button
+                            key={option.hour}
+                            type="button"
+                            role="radio"
+                            aria-checked="false"
+                            disabled
+                            className="border-ink/8 bg-surface cursor-not-allowed rounded-xl border-2 px-3 py-2.5 text-left"
+                          >
+                            <span className="font-display text-ink-muted block text-sm font-semibold line-through">
+                              {option.label}
+                            </span>
+                            <span className="text-ink-muted block text-xs">Already requested</span>
+                          </button>
+                        );
+                      }
+
                       return (
                         <button
                           key={option.hour}
@@ -155,6 +182,18 @@ export function DateSlotPicker({
                 </div>
               ))}
             </div>
+            {takenCount > 0 ? (
+              <p className="text-ink-soft/85 text-sm">
+                Greyed-out times have already been requested. {site.slotPolicyNote}
+              </p>
+            ) : (
+              <p className="text-ink-soft/85 text-sm">{site.slotPolicyNote}</p>
+            )}
+            {openCount === 0 ? (
+              <p className="text-ink-muted text-sm">
+                Every slot on that day has been requested — please choose another date.
+              </p>
+            ) : null}
           </>
         ) : (
           <p className="text-ink-muted text-sm">

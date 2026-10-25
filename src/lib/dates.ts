@@ -27,10 +27,9 @@ function startOfDay(date: Date): Date {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }
 
-/** Earliest bookable date: tomorrow. */
+/** Earliest bookable date: today. */
 export function minBookDate(now: Date = new Date()): Date {
   const day = startOfDay(now);
-  day.setDate(day.getDate() + 1);
   return day;
 }
 

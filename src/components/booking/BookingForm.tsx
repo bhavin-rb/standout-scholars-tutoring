@@ -10,6 +10,7 @@ import {
   parseSlotHour,
 } from '../../lib/dates';
 import { FORM_CONFIGURED, submitBooking, type BookingValues } from '../../lib/googleForm';
+import { useBookedSlots } from '../../lib/useBookedSlots';
 import { Button } from '../ui/Button';
 import { ConfirmationPanel, type BookingSummary } from './ConfirmationPanel';
 import { DateSlotPicker } from './DateSlotPicker';
@@ -36,7 +37,7 @@ const LESSON_TYPE_DESCRIPTIONS = [
 
 type Errors = Partial<Record<keyof BookingValues, string>>;
 
-function validate(values: BookingValues): Errors {
+function validate(values: BookingValues, isBooked: (date: string, hour: number) => boolean): Errors {
   const errors: Errors = {};
 
   if (!values.lessonType) errors.lessonType = 'Choose a lesson type.';
@@ -57,8 +58,9 @@ function validate(values: BookingValues): Errors {
   if (!values.time) errors.time = 'Choose a time slot.';
   else {
     const date = fromISODate(values.date);
-    if (!date || !isSlotAvailable(date, parseSlotHour(values.time)))
-      errors.time = 'That time is no longer available — please pick another slot.';
+    const hour = parseSlotHour(values.time);
+    if (!date || !isSlotAvailable(date, hour)) errors.time = 'That time is no longer available — please pick another slot.';
+    else if (isBooked(values.date, hour)) errors.time = 'That slot was just requested — please pick another slot.';
   }
 
   return errors;
@@ -69,6 +71,7 @@ export function BookingForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'done' | 'error'>('idle');
   const [sentToForm, setSentToForm] = useState(false);
+  const booked = useBookedSlots();
 
   const set = (key: keyof BookingValues) => (value: string) => {
     setValues((current) => ({ ...current, [key]: value }));
@@ -77,7 +80,7 @@ export function BookingForm() {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const found = validate(values);
+    const found = validate(values, booked.has);
     setErrors(found);
 
     if (Object.keys(found).length > 0) {
@@ -247,6 +250,7 @@ export function BookingForm() {
         onSlot={set('time')}
         dateError={errors.date}
         slotError={errors.time}
+        isBooked={booked.has}
       />
 
       {status === 'error' ? (
@@ -280,8 +284,7 @@ export function BookingForm() {
         </Button>
         <p className="text-ink-soft/80 text-sm">
           {selectedDate ? `Requesting ${formatDateLong(selectedDate)} at ${values.time}. ` : ''}
-          The slot is requested, not confirmed — I reply personally to confirm and send your Google
-          Meet link. Nothing is charged on this site.
+          {site.slotPolicyNote} Nothing is charged on this site.
         </p>
       </div>
     </form>

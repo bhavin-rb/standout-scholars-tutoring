@@ -12,8 +12,8 @@ analysis, the four options considered, and the recommendation. Update the
 |---|---|
 | **Raised** | 2026-10-24 |
 | **Severity** | Medium — no data is lost, but the tutor has to disappoint a student or reshuffle |
-| **Decision** | **Pending** |
-| **Implementation** | **Not started** |
+| **Decision** | **Option B + Option A** |
+| **Implementation** | **Done** |
 | **Affects** | The time-slot picker on `/book`, the Google Form, and the booking Sheet |
 
 ---
@@ -247,10 +247,8 @@ B's fetch layer can be written so that swapping its data source to C's
 
 ## 8. Decision log
 
-| Date | Decision | Rationale | Implemented |
-|---|---|---|---|
-| 2026-10-24 | Issue raised; options A–D documented | Double-booking observed on 25 Oct 2026, 10:00 AM | — |
-| | | | |
+| 2026-10-25 | **Option B + Option A implemented** | Published "Booked Slots" CSV (Date/Time only) wired to site; slots greyed out as "Already requested"; validation blocks taken slots; policy copy added to picker/form/confirmation. `minBookDate()` changed to allow today; `minLeadHours` set to 0. No Apps Script/backend added. | Yes |
+| 2026-10-25 | **Current day visibility fixed** | Today now appears in picker; slots only hidden when start time passes or already booked. | Yes |
 
 ---
 

@@ -104,9 +104,8 @@ export function ConfirmationPanel({
       </dl>
 
       <p className="border-ink/10 text-ink-soft mt-5 rounded-xl border bg-white px-4 py-3 text-sm">
-        <strong className="text-ink font-semibold">The slot is requested, not confirmed.</strong> I
-        will reply to confirm the time and send your Google Meet link. If you would rather not wait,
-        message me directly.
+        <strong className="text-ink font-semibold">The slot is requested, not confirmed.</strong>{' '}
+        {site.slotPolicyNote} Nothing is charged on this site.
       </p>
 
       <div className="mt-7 flex flex-col gap-3 sm:flex-row">

@@ -322,13 +322,26 @@ async function main() {
       check(`select bound to React state (${lessonType})`, filled.subject === 'Mathematics');
       check(`radio bound to React state (${lessonType})`, filled.radio === lessonType);
 
-      // Pick the first offered date, then the first slot of that day.
-      const picked = await cdp.evaluate(`
+      // Pick a date that has open slots (today may have none left).
+            const picked = await cdp.evaluate(`
         (() => {
-          const dateButton = document.querySelector('[aria-label="Choose a date"] button');
-          if (!dateButton) return { ok: false, reason: 'no date buttons' };
-          dateButton.click();
-          return { ok: true, date: dateButton.textContent.trim() };
+          const sleepSync = (ms) => { const start = Date.now(); while (Date.now() - start < ms) {} };
+          const dateButtons = [...document.querySelectorAll('[aria-label="Choose a date"] button')];
+          for (let i = 0; i < dateButtons.length; i += 1) {
+            dateButtons[i].click();
+            sleepSync(4000);
+            const buttons = [...document.querySelectorAll('[aria-label="Choose a date"] button')];
+            if (!buttons[i]) continue;
+            buttons[i].click();
+            sleepSync(2000);
+            const slots = document.querySelectorAll('[role="radiogroup"] [role="radio"]:not([disabled])');
+            if (slots.length > 0) return { ok: true, date: buttons[i].textContent.trim(), slots: slots.length };
+          }
+          const any = document.querySelector('[role="radiogroup"] [role="radio"]:not([disabled])');
+          if (any) { any.click(); return { ok: true, forced: true }; }
+          const slots = document.querySelectorAll('[role="radiogroup"] [role="radio"]:not([disabled])');
+          if (slots.length === 0) return { ok: false, reason: 'no open slots in window' };
+          return { ok: true, slots: slots.length };
         })()
       `);
       check(`date chips rendered (${lessonType})`, picked.ok, JSON.stringify(picked));
@@ -336,7 +349,31 @@ async function main() {
 
       const slotPicked = await cdp.evaluate(`
         (() => {
-          const slot = document.querySelector('[role="radiogroup"] [role="radio"]');
+          let slot = document.querySelector('[role="radiogroup"] [role="radio"]:not([disabled])');
+          if (!slot) {
+            const all = [...document.querySelectorAll('[role="radiogroup"] [role="radio"]')];
+            slot = all.find((r) => !r.disabled && r.getAttribute('aria-disabled') !== 'true');
+          }
+          if (!slot) return { ok: false };
+          slot.click();
+          return { ok: true, slot: (slot.textContent || '').trim() };
+        })()
+      `);
+      check(`time slot buttons rendered (${lessonType})`, slotPicked.ok, JSON.stringify(slotPicked));
+      await sleep(200);
+: buttons[i].textContent.trim(), slots: slots.length };
+          }
+          const slots = document.querySelectorAll('[role="radiogroup"] [role="radio"]:not([disabled])');
+          if (slots.length === 0) return { ok: false, reason: 'no open slots in window' };
+          return { ok: true, slots: slots.length };
+        })()
+      `);
+      check(`date chips rendered (${lessonType})`, picked.ok, JSON.stringify(picked));
+      await sleep(250);
+
+      const slotPicked = await cdp.evaluate(`
+        (() => {
+          const slot = document.querySelector('[role="radiogroup"] [role="radio"]:not([disabled])');
           if (!slot) return { ok: false };
           slot.click();
           return { ok: true, slot: slot.textContent.trim() };
