@@ -12,7 +12,7 @@ export const faqs: readonly FaqItem[] = [
   {
     question: 'How does the online lesson work? Do I need to install anything?',
     answer:
-      'You join a Google Meet link with your camera and microphone. We share an Excalidraw whiteboard, so you watch every step being written out, draw your own diagrams, and annotate the work in real time. You need a laptop, tablet or phone and a stable connection — that is it. No software to install.',
+      'You join a Google Meet link with your camera and microphone. We share a whiteboard, so you watch every step being written out, draw your own diagrams, and annotate the work in real time. You need a laptop, tablet or phone and a stable connection — that is it. No software to install.',
   },
   {
     question: 'What happens in a free test class?',
