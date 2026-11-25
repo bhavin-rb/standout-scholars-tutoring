@@ -12,7 +12,7 @@ export const site = {
 
   whatsappDisplay: '+255 769 065 649',
   whatsappE164: '+255769065649',
-  email: 'bhavin1234@gmail.com',
+  email: 'standoutscholars@gmail.com',
 
   timezone: 'Africa/Dar_es_Salaam',
   timezoneLabel: 'East Africa Time (GMT+3)',
@@ -75,7 +75,7 @@ export const tutor = {
   /** The three credibility bullets. */
   points: [
     'Mathematics & Physics only — nothing else',
-    'Primary school through university',
+    'Primary school through Secondary',
     'Every lesson ends with a written recap you keep',
   ],
 } as const;

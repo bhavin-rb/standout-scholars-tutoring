@@ -17,7 +17,7 @@ const steps = [
   {
     icon: Video,
     title: 'Join the session',
-    body: 'We meet live on Google Meet. I share the Excalidraw whiteboard and we work through it together.',
+    body: 'We meet live on Google Meet. I share the whiteboard and we work through it together.',
   },
   {
     icon: ClipboardList,

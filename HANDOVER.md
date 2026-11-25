@@ -58,7 +58,9 @@ export const schedule: readonly DaySchedule[] = [
 Times are **start times in 24-hour East Africa Time (GMT+3)**; every session runs for
 60 minutes. To change the hours on the site: edit `schedule`, run `npm run build`, and
 redeploy. To change how far ahead students may book, edit `site.bookingHorizonDays`
-(and `site.minLeadHours` for the minimum notice) in `src/data/site.ts`.
+in `src/data/site.ts`. The earliest bookable day is **today** (`minBookDate()`),
+and past slots are hidden automatically; already-requested slots are greyed out
+from the published **Booked Slots** CSV (`site.bookedSlotsCsvUrl`).
 
 > The **published Google Form does not ask for a time slot** — the site appends the
 > chosen time to the "Preferred date" answer, e.g.
@@ -218,5 +220,6 @@ vercel --prod
 | Bookings not arriving in the sheet | The form's linked sheet was unlinked, or the response destination changed | Re-link the sheet in the form's Responses tab |
 | "Response has been recorded" but no row | The row was filtered out by the sheet view | Clear filters; check the row's position |
 | The site's times don't match what you want | Times live in `src/data/schedule.ts` | Edit `schedule`, rebuild, redeploy |
+| Double-booking / taken slots | Published CSV `site.bookedSlotsCsvUrl` | Publish only the `Booked Slots` tab (Date, Time) — see `BOOKING.md` |
 | A student picked "College" but the sheet says "Other" | The published form's dropdown has no College option | Use Other + the notes field, or add the option to the form |
 | The share preview shows no image | `og:image` needs an absolute URL | Confirm the deploy env vars are set, then rebuild |

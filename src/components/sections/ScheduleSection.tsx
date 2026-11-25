@@ -7,7 +7,7 @@ import { Section, SectionHeading } from '../layout/Section';
 
 export function ScheduleSection() {
   const weekday = schedule.filter((day) => day.day >= 1 && day.day <= 5);
-  const weekend = schedule.filter((day) => day.day === 0 || day.day === 6);
+  const weekend = schedule.filter((day) => day.day === 0 || day.day === 6).sort((a, b) => b.day - a.day);
 
   return (
     <Section id="schedule">

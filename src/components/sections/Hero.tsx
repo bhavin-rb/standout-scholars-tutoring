@@ -13,7 +13,7 @@ const promises = [
   {
     icon: CalendarDays,
     title: 'Shared whiteboard',
-    body: 'Every step written and drawn in Excalidraw, so nothing is abstract.',
+    body: 'Every step written and drawn in whiteboard, so nothing is abstract.',
   },
   {
     icon: MessageCircle,
@@ -65,7 +65,7 @@ export function Hero() {
 
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
               Bring the problem you are stuck on — the homework, the exam, the topic that stopped
-              making sense. {site.tutorName} works through it with you, live on a shared whiteboard,
+              making sense. Ttutor works through it with you, live on a shared whiteboard,
               step by step, until it clicks.
             </p>
 
